@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casey · Johnston · Anderson — Ireland Trip Planner</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a1a; }
+.page { max-width: 620px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.hero { text-align: center; padding: 2rem 1rem 1.25rem; }
+.hero-flag { font-size: 48px; margin-bottom: 0.5rem; }
+.hero h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; line-height: 1.4; }
+.hero p { font-size: 14px; color: #666; line-height: 1.7; }
+.families { display: flex; justify-content: center; gap: 8px; margin-top: 0.75rem; flex-wrap: wrap; }
+.fam-badge { font-size: 12px; color: #1a6b3a; background: #e6f4ed; border: 0.5px solid #a3d4b8; border-radius: 20px; padding: 3px 12px; }
+.section { margin-top: 1.75rem; }
+.section-label { font-size: 11px; font-weight: 600; color: #999; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1.1rem 1.25rem; }
+.name-row { display: flex; gap: 10px; }
+input[type="text"], select, textarea { font-family: inherit; font-size: 13px; padding: 8px 12px; border: 0.5px solid #ddd; border-radius: 8px; background: #fafafa; color: #1a1a1a; width: 100%; }
+input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-color: #2d7a3a; }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.month-btn { border: 0.5px solid #ddd; border-radius: 8px; padding: 10px 4px; text-align: center; cursor: pointer; background: #fafafa; transition: all 0.15s; user-select: none; }
+.month-btn:hover { border-color: #999; }
+.month-btn.on { border-color: #2d7a3a; background: #e6f4ed; }
+.month-btn .mo { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.month-btn .yr { font-size: 10px; color: #999; margin-top: 2px; }
+.month-btn.on .mo, .month-btn.on .yr { color: #1a6b3a; }
+.prefs { display: flex; flex-direction: column; gap: 12px; }
+.pref-row { display: flex; align-items: center; gap: 10px; }
+.pref-row label { font-size: 13px; color: #555; flex: 1; }
+.pref-row select { width: 170px; flex-shrink: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 0.5px solid #ddd; border-radius: 20px; padding: 5px 12px; cursor: pointer; font-size: 12px; color: #555; background: #fafafa; transition: all 0.15s; user-select: none; }
+.chip:hover { border-color: #999; }
+.chip.on { border-color: #2d7a3a; background: #e6f4ed; color: #1a6b3a; }
+textarea { height: 68px; resize: none; margin-top: 0; }
+.submit-btn { width: 100%; margin-top: 1.5rem; padding: 13px; border-radius: 8px; border: none; background: #2d7a3a; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.submit-btn:hover { background: #235f2d; }
+.success-msg { display: none; background: #e6f4ed; border: 0.5px solid #a3d4b8; border-radius: 12px; padding: 1.25rem; text-align: center; margin-top: 1.5rem; }
+.success-msg p { font-size: 14px; color: #1a6b3a; margin-top: 6px; }
+hr.div { border: none; border-top: 0.5px solid #e0e0e0; margin: 2rem 0; }
+.resp-card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 10px; }
+.resp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #e6f4ed; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #1a6b3a; flex-shrink: 0; }
+.resp-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.resp-family { font-size: 11px; color: #999; margin-top: 1px; }
+.resp-detail { font-size: 12px; color: #666; margin-top: 5px; line-height: 1.6; }
+.tag { display: inline-block; font-size: 11px; color: #1a6b3a; background: #e6f4ed; border-radius: 10px; padding: 2px 8px; margin: 2px 2px 0 0; }
+.empty { font-size: 13px; color: #999; text-align: center; padding: 1.25rem 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-flag">🍀</div>
+    <h1>Casey · Johnston · Anderson<br>Ireland Trip 2026–2027</h1>
+    <p>Help us pick the perfect time to visit the Emerald Isle!<br>Fill in your availability and travel preferences below.</p>
+    <div class="families">
+      <span class="fam-badge">Casey family</span>
+      <span class="fam-badge">Johnston family</span>
+      <span class="fam-badge">Anderson family</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Your name</div>
+    <div class="card">
+      <div class="name-row">
+        <input type="text" id="fname" placeholder="First name" />
+        <input type="text" id="lname" placeholder="Last name" />
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Which family?</div>
+    <div class="card">
+      <div class="chips">
+        <div class="chip" data-fam="Casey">Casey</div>
+        <div class="chip" data-fam="Johnston">Johnston</div>
+        <div class="chip" data-fam="Anderson">Anderson</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">When works for you? (select all that apply)</div>
+    <div class="card">
+      <div class="months">
+        <div class="month-btn" data-m="Dec 2026"><div class="mo">Dec</div><div class="yr">2026</div></div>
+        <div class="month-btn" data-m="Jan 2027"><div class="mo">Jan</div><div class="yr">2027</div></div>
+        <div class="month-btn" data-m="Feb 2027"><div class="mo">Feb</div><div class="yr">2027</div></div>
+        <div class="month-btn" data-m="Mar 2027"><div class="mo">Mar</div><div class="yr">2027</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Travel preferences</div>
+    <div class="card">
+      <div class="prefs">
+        <div class="pref-row">
+          <label>How long can you travel?</label>
+          <select id="triplen">
+            <option value="">Select...</option>
+            <option>5–7 days</option>
+            <option>8–10 days</option>
+            <option>10–14 days</option>
+            <option>2+ weeks</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <label>Where are you flying from?</label>
+          <select id="depart">
+            <option value="">Select...</option>
+            <option>Boston</option>
+            <option>New York</option>
+            <option>Chicago</option>
+            <option>Other US city</option>
+            <option>International</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <label>Accommodation preference</label>
+          <select id="hotel">
+            <option value="">Select...</option>
+            <option>Cozy B&Bs</option>
+            <option>Hotels</option>
+            <option>Mix of both</option>
+            <option>Castle stays!</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Must-do activities</div>
+    <div class="card">
+      <div class="chips" id="chips">
+        <div class="chip" data-v="Cliffs of Moher">Cliffs of Moher</div>
+        <div class="chip" data-v="Ring of Kerry">Ring of Kerry</div>
+        <div class="chip" data-v="Dublin pubs">Dublin pubs</div>
+        <div class="chip" data-v="Castles">Castles</div>
+        <div class="chip" data-v="Galway">Galway</div>
+        <div class="chip" data-v="Giant's Causeway">Giant's Causeway</div>
+        <div class="chip" data-v="Whiskey distillery">Whiskey distillery</div>
+        <div class="chip" data-v="Coastal drives">Coastal drives</div>
+        <div class="chip" data-v="Hiking">Hiking</div>
+        <div class="chip" data-v="Traditional music">Traditional music</div>
+        <div class="chip" data-v="Aran Islands">Aran Islands</div>
+        <div class="chip" data-v="Christmas markets">Christmas markets</div>
+        <div class="chip" data-v="New Year's Eve">New Year's Eve</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Anything else?</div>
+    <div class="card">
+      <textarea id="notes" placeholder="Must-haves, budget thoughts, who's coming, anything..."></textarea>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="submitResp()">Submit my response 🍀</button>
+  <div class="success-msg" id="success">
+    <div style="font-size:32px;">🎉</div>
+    <p>Got it! Your response has been saved. We'll share the final plan soon.</p>
+  </div>
+
+  <hr class="div" />
+
+  <div class="section">
+    <div class="section-label">Responses so far</div>
+    <div id="resp-list"><p class="empty">No responses yet — be the first!</p></div>
+  </div>
+
+</div>
+
+<script>
+let responses = [];
+try { responses = JSON.parse(localStorage.getItem('ireland_fam_v2') || '[]'); } catch(e) {}
+
+document.querySelectorAll('.month-btn').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+document.querySelectorAll('.chip[data-v]').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+document.querySelectorAll('.chip[data-fam]').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip[data-fam]').forEach(x => x.classList.remove('on'));
+  c.classList.add('on');
+}));
+
+function submitResp() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  if (!fname) { alert('Please enter your first name!'); return; }
+  const family = document.querySelector('.chip[data-fam].on')?.dataset.fam || '';
+  const months = [...document.querySelectorAll('.month-btn.on')].map(b => b.dataset.m);
+  if (!months.length) { alert('Please select at least one month!'); return; }
+  const activities = [...document.querySelectorAll('.chip[data-v].on')].map(c => c.dataset.v);
+  const triplen = document.getElementById('triplen').value;
+  const depart = document.getElementById('depart').value;
+  const hotel = document.getElementById('hotel').value;
+  const notes = document.getElementById('notes').value.trim();
+
+  responses.push({ name: fname + ' ' + lname, family, months, activities, triplen, depart, hotel, notes, ts: Date.now() });
+  try { localStorage.setItem('ireland_fam_v2', JSON.stringify(responses)); } catch(e) {}
+
+  document.querySelector('.submit-btn').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+  renderResponses();
+}
+
+function renderResponses() {
+  const el = document.getElementById('resp-list');
+  if (!responses.length) { el.innerHTML = '<p class="empty">No responses yet — be the first!</p>'; return; }
+  el.innerHTML = responses.map(r => {
+    const initials = r.name.split(' ').filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0,2);
+    const acts = r.activities.length ? r.activities.map(a => `<span class="tag">${a}</span>`).join('') : '';
+    return `<div class="resp-card">
+      <div class="resp-header">
+        <div class="avatar">${initials}</div>
+        <div>
+          <div class="resp-name">${r.name}</div>
+          ${r.family ? `<div class="resp-family">${r.family} family</div>` : ''}
+        </div>
+      </div>
+      <div class="resp-detail">📅 ${r.months.join(' · ')}</div>
+      ${r.triplen ? `<div class="resp-detail">✈️ ${r.triplen} &nbsp;·&nbsp; ${r.depart || '—'} &nbsp;·&nbsp; 🏨 ${r.hotel || '—'}</div>` : ''}
+      ${acts ? `<div style="margin-top:6px;">${acts}</div>` : ''}
+      ${r.notes ? `<div class="resp-detail" style="margin-top:6px;font-style:italic;">"${r.notes}"</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+renderResponses();
+</script>
+</body>
+</html>
